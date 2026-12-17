@@ -126,7 +126,7 @@ footer{display:flex;justify-content:space-between;padding:0 var(--pad) 28px;colo
  .stat{gap:24px}
  /* gallery: hero full-bleed, rest as swipe carousel */
  .g{gap:8px;margin:0 -18px}
- .g .hero-row figure{border-radius:0;max-height:none}
+ .g .hero-row{flex-wrap:wrap}.g .hero-row figure{border-radius:0;max-height:none;flex-basis:100%}
  .g .rest{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:0 18px;scrollbar-width:none}
  .g .rest::-webkit-scrollbar{display:none}
  .g .rest .row,.g.clip:not(.open) .row.x{display:contents}
@@ -219,7 +219,7 @@ const P=[
  specs:[["Client","Self-initiated"],["Role","기획 · 설계 · 제작 · 판매"],["Material","Plywood, HPL"],["Contribution","100%"]],
  d:"직접 만든 가구 브랜드. 구름 모양 곡선의 클라우드 시리즈(거울 · 벽선반 · 화분 받침대 · 매거진랙)를 설계하고, CNC 가공 뒤 샌딩 · 오일 · 조립 · 포장까지 손으로 마무리합니다. 상세페이지와 촬영을 직접 하고, 오늘의집 · 스마트스토어 · 쿠팡 · 자사몰에서 판매하고 있습니다.",
  stat:[["4","Sales channels"],["5","Products"],["100%","Hand-finished"]],
- im:[["dt_plant",1],["dt_wall",1],["dt_mirror",1],["dt_rack",1],["dt_kitchen",1]]},
+ lay:"sq",im:[["dt_plant",1],["dt_wall",1],["dt_mirror",1],["dt_rack",1],["dt_kitchen",1]]},
 {y:"2026",id:"sliding",t:"Sliding Door Cabinet",kr:"슬라이딩 도어장",type:"Product",role:"Design · Engineering · Shoot",
  specs:[["Client","SIMPLZ"],["Date","2026"],["Finish","Oak · Gray"],["Type","Office storage"]],
  d:"오피스용 슬라이딩 도어 수납장. 문을 밀어 여는 구조라 좁은 통로나 데스크 옆에도 놓을 수 있고, 오픈 선반과 도어 수납을 한 몸체에 담았습니다. 오크와 그레이 두 가지 도어.",
@@ -272,7 +272,7 @@ const src=n=>`img/${n}.jpg`;
 const fig=([n,ar],p)=>`<figure style="--r:${ar}"><img src="${src(n)}" alt="${p.t}" loading="lazy"></figure>`;
 const gal=p=>{const R=rows(p);const head=R[0],rest=R.slice(1);const hidden=rest.slice(1).flat().length;
  return `<div class="g rv${hidden?" clip":""}"><div class="row hero-row">${head.map(f=>fig(f,p)).join("")}</div>${rest.length?`<div class="rest">${rest.map((row,i)=>`<div class="row${i>0?" x":""}">${row.map(f=>fig(f,p)).join("")}</div>`).join("")}</div>`:""}${hidden?`<button class="more mono" type="button"><span>More images</span><b>+${hidden}</b></button>`:""}${rest.length?`<div class="swipe mono">Swipe → ${rest.flat().length} images</div>`:""}</div>`};
-const rows=p=>{const a=p.im;if(p.lay==="row")return[a];const o=[[a[0]]];let rest=a.slice(1);while(rest.length){const n=rest.length===4?2:Math.min(3,rest.length);o.push(rest.slice(0,n));rest=rest.slice(n)}return o};
+const rows=p=>{const a=p.im;if(p.lay==="sq")return[a.slice(0,2),a.slice(2)];const o=[[a[0]]];let rest=a.slice(1);while(rest.length){const n=rest.length===4?2:Math.min(3,rest.length);o.push(rest.slice(0,n));rest=rest.slice(n)}return o};
 // marquee
 const mq=["dt_plant","magnani_2","does_1","shelf_1","sd_1","thesup_1","bench_1","dt_wall","base_2","individual_2","contrast_1","dt_rack","d2_1"];
 document.getElementById("track").innerHTML=[...mq,...mq].map(n=>`<figure><img src="${src(n)}" alt="" loading="lazy"></figure>`).join("");
