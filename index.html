@@ -141,6 +141,24 @@ footer{display:flex;justify-content:space-between;padding:0 var(--pad) 28px;colo
 }
 #idx .t{text-transform:uppercase;letter-spacing:-.025em}#idx .t small{text-transform:none}
 .mails{display:flex;flex-direction:column;gap:clamp(18px,3vw,40px);margin-top:18px}.mails .lbl{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:6px}.mails .big{font-size:clamp(34px,6.2vw,96px)}
+/* anatomy 3d */
+#anatomy{height:360vh;position:relative;border-top:1px solid var(--line)}
+.an-pin{position:sticky;top:0;height:100svh;overflow:hidden}
+#an3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.an-ui{position:absolute;inset:0;pointer-events:none;padding:84px var(--pad) 34px;display:grid;grid-template-rows:auto 1fr auto}
+.an-top{display:flex;justify-content:space-between;gap:20px}
+.an-top b{font-weight:500}
+.an-step{align-self:end;justify-self:start}
+.an-step .n{display:block;color:var(--acc);margin-bottom:6px}
+.an-step h4{font-size:clamp(40px,6.4vw,104px);line-height:.92;letter-spacing:-.05em;font-weight:600;transition:opacity .35s}
+.an-step h4 .serif{font-weight:400}
+.an-step p{margin-top:10px;color:var(--mute);max-width:360px;font-size:14px}
+.an-bot{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-top:24px}
+.an-bar{height:1px;background:var(--line);position:relative}
+.an-bar i{position:absolute;left:0;top:-1px;height:3px;background:var(--ink);width:0}
+.an-dims{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);text-align:right;color:var(--mute);line-height:2}
+.an-dims b{color:var(--ink);font-weight:500}
+@media(max-width:820px){#anatomy{height:300vh}.an-ui{padding:70px 18px 24px}.an-dims{top:auto;bottom:78px;transform:none}.an-step{align-self:start;margin-top:12px}.an-step p{font-size:13px;max-width:240px}}
 </style>
 </head>
 <body>
@@ -159,6 +177,18 @@ footer{display:flex;justify-content:space-between;padding:0 var(--pad) 28px;colo
   </div>
   <p class="kr" style="margin-top:22px">삶의 도구를 디자인합니다. 스케치에서 도면, 양산과 판매까지.</p>
 </div>
+
+<section id="anatomy" aria-label="Sliding door cabinet 3D anatomy">
+ <div class="an-pin">
+  <canvas id="an3d"></canvas>
+  <div class="an-ui">
+   <div class="an-top mono"><span><b>Anatomy</b> — Sliding Door Cabinet, 2026</span><span>Scroll ↓</span></div>
+   <div class="an-step"><span class="n mono" id="anN">01 / 04</span><h4 id="anT">Assembled<span class="serif">.</span></h4><p id="anP">실제 설계 모델 그대로입니다. 스크롤하면 열리고, 분해되고, 다시 조립됩니다.</p></div>
+   <div class="an-bot mono"><div class="an-bar"><i id="anBar"></i></div><span id="anPct">000%</span></div>
+  </div>
+  <div class="an-dims mono">W <b>1600</b><br>D <b>420</b><br>H <b>1200</b><br>mm · <b id="anCnt">—</b> parts</div>
+ </div>
+</section>
 
 <div class="marquee"><div class="track" id="track"></div></div>
 
@@ -296,6 +326,84 @@ addEventListener("mousemove",e=>{pk.style.left=e.clientX+"px";pk.style.top=e.cli
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as T from "three";
+const sec=document.getElementById("anatomy"),cv=document.getElementById("an3d");
+try{
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new T.Scene(),C=new T.PerspectiveCamera(28,1,10,40000);
+S.add(new T.HemisphereLight(0xffffff,0xd9d5cc,2.2));const dl=new T.DirectionalLight(0xffffff,1.6);dl.position.set(1500,3000,2500);S.add(dl);
+const G=new T.Group();S.add(G);
+const d=await (await fetch("img/sliding3d.json")).json();
+const mW=new T.MeshStandardMaterial({color:0xf7f5f1,roughness:.85,flatShading:true,side:T.DoubleSide});
+const mD=new T.MeshStandardMaterial({color:0xefece6,roughness:.7,flatShading:true,side:T.DoubleSide});
+const mA=new T.MeshStandardMaterial({color:0xE8572A,roughness:.5,flatShading:true,side:T.DoubleSide});
+const mG=new T.MeshStandardMaterial({color:0x6d6b66,roughness:.6});
+const lM=new T.LineBasicMaterial({color:0x121212,transparent:true,opacity:.6});
+// bounds
+let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+d.parts.forEach(p=>{for(let k=0;k<p.v.length;k+=3)for(let a=0;a<3;a++){mn[a]=Math.min(mn[a],p.v[k+a]);mx[a]=Math.max(mx[a],p.v[k+a])}});
+mn[1]=0;const c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2];
+const parts=[];
+const add=(geo,mat,box,kind,cyl)=>{const o=new T.Group();const m=new T.Mesh(geo,mat);o.add(m);let eg;if(cyl)eg=new T.EdgesGeometry(geo,30);else{const bx=new T.BoxGeometry(box.dim[0],box.dim[1],box.dim[2]);bx.translate(...box.cen);eg=new T.EdgesGeometry(bx)}o.add(new T.LineSegments(eg,lM));G.add(o);const it={o,kind,box,off:new T.Vector3(),slide:0,delay:0};parts.push(it);return it};
+d.parts.forEach(p=>{
+ const v=new Float32Array(p.v.length);let a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];
+ for(let k=0;k<p.v.length;k+=3)for(let j=0;j<3;j++){v[k+j]=p.v[k+j]-c[j];a[j]=Math.min(a[j],v[k+j]);b[j]=Math.max(b[j],v[k+j])}
+ const g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(v,3));g.setIndex(p.f);g.computeVertexNormals();
+ const dim=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],cen=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2];
+ let kind="misc",mat=mW;
+ if(dim[0]<80&&dim[1]<80&&dim[2]<15){kind="handle";mat=mA}
+ else if(dim[2]<25&&dim[0]>700&&dim[0]<900&&dim[1]>1000){kind="door";mat=mD}
+ else if(dim[2]<25&&dim[0]>1500){kind="back"}
+ else if(dim[0]<25&&dim[1]>1000){kind=Math.abs(cen[0])<60?"divider":"side"}
+ else if(dim[1]<=25&&dim[0]>1500){kind=cen[1]>0?"top":"bottom"}
+ else if(dim[1]<=25&&dim[0]>600){kind="shelf"}
+ else if(dim[0]>1500){kind="rail";mat=mA}
+ add(g,mat,{cen,dim},kind);
+});
+d.casters.forEach(([x,z])=>{const g=new T.CylinderGeometry(28,28,55,24);g.translate(x-c[0],27.5-c[1],z-c[2]);add(g,mG,{cen:[x-c[0],27.5-c[1],z-c[2]],dim:[56,55,56]},"caster",true)});
+document.getElementById("anCnt").textContent=parts.filter(p=>p.kind!=="handle").length;
+// explode vectors
+const doors=parts.filter(p=>p.kind==="door");
+parts.forEach(p=>{const[x,y,z]=p.box.cen;const o=p.off;
+ switch(p.kind){
+  case"door":o.set(Math.sign(x)*420,120,(z>185?950:640));p.delay=.0;p.slide=x>0?-560:560;break;
+  case"handle":{const dr=doors.reduce((m,q)=>Math.abs(q.box.cen[0]-x)<Math.abs(m.box.cen[0]-x)?q:m);p.follow=dr;break}
+  case"back":o.set(0,0,-620);p.delay=.08;break;
+  case"side":o.set(Math.sign(x)*560,0,0);p.delay=.12;break;
+  case"divider":o.set(0,0,-260);p.delay=.2;break;
+  case"top":o.set(0,620,0);p.delay=.04;break;
+  case"rail":o.set(0,430,90);p.delay=.06;break;
+  case"bottom":o.set(0,-260,0);p.delay=.16;break;
+  case"shelf":o.set(0,y>0?160:-40,520);p.delay=y>0?.1:.14;break;
+  case"caster":o.set(0,-460,0);p.delay=.2;break;
+  default:o.set(x*.3,y*.3,z*.3)}});
+// motion
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,seg=(p,a,b)=>ez(cl((p-a)/(b-a)));
+const steps=[[0,"Assembled","실제 설계 모델 그대로입니다. 스크롤하면 열리고, 분해되고, 다시 조립됩니다."],[.14,"Sliding <span class='serif'>doors</span>","상부 레일 두 줄 위로 도어 두 장이 엇갈려 지나갑니다."],[.36,"Exploded","측판·중간판·선반·레일까지, 도면의 부품 단위 그대로 펼쳤습니다."],[.74,"Built to <span class='serif'>drawing</span>","모델링 → 제작도면 → 생산. 설계·디자인·촬영을 맡았습니다."]];
+const tN=document.getElementById("anN"),tT=document.getElementById("anT"),tP=document.getElementById("anP"),bar=document.getElementById("anBar"),pct=document.getElementById("anPct");
+let cur=-1,tp=0,sp=0,vis=false,W=0,H=0;
+const size=()=>{W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix()};size();addEventListener("resize",size);
+const prog=()=>{const r=sec.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)loop()}).observe(sec);
+let t0=performance.now();
+function loop(){if(!vis)return;requestAnimationFrame(loop);
+ tp=prog();sp+=(tp-sp)*.09;const p=sp;
+ const si=steps.reduce((m,s,i)=>p>=s[0]?i:m,0);
+ if(si!==cur){cur=si;tN.textContent=String(si+1).padStart(2,"0")+" / 04";tT.innerHTML=steps[si][1]+(si%2?"":"<span class='serif'>.</span>");tP.textContent=steps[si][2]}
+ bar.style.width=(p*100)+"%";pct.textContent=String(Math.round(p*100)).padStart(3,"0")+"%";
+ const sl=seg(p,.1,.3)*(1-seg(p,.34,.44));const ex=seg(p,.36,.62)*(1-seg(p,.76,.96));
+ parts.forEach(q=>{if(q.follow)return;const e=cl((ex*1.3-q.delay)/1);const k=ez(cl(e));q.o.position.set(q.off.x*k+q.slide*sl,q.off.y*k,q.off.z*k)});
+ parts.forEach(q=>{if(q.follow)q.o.position.copy(q.follow.o.position)});
+ const t=(performance.now()-t0)/1000;
+ G.rotation.y=-.5+p*.35-ex*.55+Math.sin(t*.4)*.03;
+ const mob=W<820,dist=(mob?9000:5200)+ex*(mob?5200:1500);
+ C.position.set(0,700+ex*1900,dist);C.lookAt(0,mob?380+ex*500:40,0);
+ R.render(S,C)}
+loop();
+}catch(err){console.warn(err);sec.style.display="none"}
 </script>
 </body>
 </html>
