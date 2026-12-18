@@ -362,7 +362,7 @@ d.parts.forEach(p=>{
  else if(dim[1]<=25&&dim[0]>1500){kind=cen[1]>0?"top":"bottom"}
  else if(dim[1]<=25&&dim[0]>600){kind="shelf"}
  else if(dim[0]>1500){kind="rail";mat=mA}
- add(g,mat,{cen,dim},kind);
+ if(kind==="handle"){const r=Math.min(dim[0],dim[1])/2*0.82;const cg=new T.CylinderGeometry(r,r,Math.max(dim[2],4),40);cg.rotateX(Math.PI/2);cg.translate(...cen);const it=add(cg,mat,{cen,dim},kind,true);const pg=new T.BoxGeometry(dim[0]+1,dim[1]+1,dim[2]*0.9);pg.translate(...cen);it.o.add(new T.Mesh(pg,mD))}else add(g,mat,{cen,dim},kind);
 });
 d.casters.forEach(([x,z])=>{const g=new T.CylinderGeometry(28,28,55,24);g.translate(x-c[0],27.5-c[1],z-c[2]);add(g,mG,{cen:[x-c[0],27.5-c[1],z-c[2]],dim:[56,55,56]},"caster",true)});
 document.getElementById("anCnt").textContent=parts.filter(p=>p.kind!=="handle").length;
