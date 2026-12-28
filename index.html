@@ -71,6 +71,13 @@ section{padding:120px var(--pad) 40px}
 
 .stat{display:flex;gap:36px;margin:4px 0 22px;flex-wrap:wrap}
 .stat b{display:block;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.04em;font-weight:600;line-height:1.1}
+.reel{display:grid;grid-template-columns:1fr minmax(0,32%);gap:10px;margin-top:44px}
+.rl-t{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-width:0}
+.reel h4{font-size:clamp(26px,2.6vw,38px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin-bottom:14px}
+.reel p{max-width:440px;font-size:16px;color:#333;margin-bottom:18px}
+.reel img,.reel video{display:block;width:100%;height:auto;object-fit:cover;border-radius:3px;background:#e7e4dd}
+.reel video{aspect-ratio:9/16}.rl-v{position:relative}
+.rl-v button{position:absolute;right:12px;bottom:12px;background:rgba(242,241,236,.85);border:1px solid var(--ink);border-radius:99px;padding:5px 12px;color:var(--ink);cursor:pointer}
 /* about */
 .about{display:grid;grid-template-columns:1.2fr 1fr;gap:calc(var(--pad)*2);margin-top:30px}
 .about p.lead{font-size:clamp(22px,2.4vw,34px);line-height:1.35;letter-spacing:-.03em;font-weight:500}
@@ -133,6 +140,8 @@ footer{display:flex;justify-content:space-between;padding:0 var(--pad) 28px;colo
  .g .rest figure{flex:0 0 78vw;aspect-ratio:var(--r);scroll-snap-align:center;border-radius:2px}
  .more{display:none}
  .swipe{display:block;padding:4px 18px 0;font-size:10px;color:var(--mute)}
+ .reel{grid-template-columns:1fr;gap:8px;margin-top:40px}.rl-t{gap:22px}.reel p{font-size:14.5px;line-height:1.7}
+ .reel img{width:calc(100% + 36px);max-width:none;margin:0 -18px;border-radius:0}.reel video{border-radius:2px}
  .about p.lead{font-size:21px}
  .cv li{grid-template-columns:86px 1fr;font-size:13px}
  .contact{padding:90px 18px 30px}
@@ -247,9 +256,10 @@ footer{display:flex;justify-content:space-between;padding:0 var(--pad) 28px;colo
 const P=[
 {y:"2025—",yg:"Now",id:"dottoroom",t:"DOTTOROOM",kr:"닷투룸",type:"Own Brand",role:"Brand · Design · Making · Sales",acc:1,
  specs:[["Client","Self-initiated"],["Role","기획 · 설계 · 제작 · 판매"],["Material","Plywood, HPL"],["Contribution","100%"]],
- d:"직접 만든 가구 브랜드. 구름 모양 곡선의 클라우드 시리즈(거울 · 벽선반 · 화분 받침대 · 매거진랙)를 설계하고, CNC 가공 뒤 샌딩 · 오일 · 조립 · 포장까지 손으로 마무리합니다. 주문이 들어오면 그때부터 한 점씩 만듭니다. 상세페이지 · 촬영 · 브랜드 웹사이트(dottoroom.com)까지 직접 기획하고 디자인했고, 오늘의집 · 스마트스토어 · 쿠팡 · 자사몰에서 판매하고 있습니다. 주방 미니선반은 출시 예정.",
- stat:[["151","Customer reviews"],["4,719","Brand scraps"],["100%","Hand-finished"]],
- lay:"sq",im:[["dt_plant",1],["dt_wall",1],["dt_mirror",1],["dt_rack",1],["dt_kitchen",1],["dt_web",2.273]]},
+ d:"직접 만든 가구 브랜드. 구름 모양 곡선의 클라우드 시리즈(거울 · 벽선반 · 화분 받침대 · 매거진랙)를 설계하고, CNC 가공 뒤 샌딩 · 오일 · 조립 · 포장까지 손으로 마무리합니다. 주문이 들어오면 그때부터 한 점씩 만듭니다. 상세페이지 · 촬영 · 브랜드 웹사이트까지 직접 기획하고 디자인했고, 오늘의집 · 스마트스토어 · 쿠팡 · 자사몰에서 판매하고 있습니다. 주방 미니선반은 출시 예정.",
+ stat:[["152","Customer reviews"],["4,771","Brand saves"],["100%","Hand-finished"]],
+ lay:"sq",im:[["dt_plant",1],["dt_wall",1],["dt_mirror",1],["dt_rack",1],["dt_kitchen",1]],
+ reel:{v:"dt_reel",img:"dt_web",ar:2.273,h:"Website <span class='serif'>renewal</span>",d:"2026년 12월, 브랜드 웹사이트를 새로 열었습니다. PC와 모바일 화면을 다시 디자인하고, 리뉴얼을 알리는 릴스도 직접 기획해 만들었습니다.",link:"https://dottoroom.com"}},
 {y:"2026",id:"sliding",t:"Sliding Door Cabinet",kr:"슬라이딩 도어장",type:"Product",role:"Design · Engineering · Shoot",
  specs:[["Client","SIMPLZ"],["Date","2026"],["Finish","Oak · Gray"],["Type","Office storage"]],
  d:"오피스용 슬라이딩 도어 수납장. 문을 밀어 여는 구조라 좁은 통로나 데스크 옆에도 놓을 수 있고, 오픈 선반과 도어 수납을 한 몸체에 담았습니다. 오크와 그레이 두 가지 도어.",
@@ -303,6 +313,7 @@ const fig=([n,ar],p)=>`<figure style="--r:${ar}"><img src="${src(n)}" alt="${p.t
 const gal=p=>{const R=rows(p);const head=R[0],rest=R.slice(1);const hidden=rest.slice(1).flat().length;
  return `<div class="g rv${hidden?" clip":""}"><div class="row hero-row">${head.map(f=>fig(f,p)).join("")}</div>${rest.length?`<div class="rest">${rest.map((row,i)=>`<div class="row${i>0?" x":""}">${row.map(f=>fig(f,p)).join("")}</div>`).join("")}</div>`:""}${hidden?`<button class="more mono" type="button"><span>More images</span><b>+${hidden}</b></button>`:""}${rest.length?`<div class="swipe mono">Swipe → ${rest.flat().length} images</div>`:""}</div>`};
 const rows=p=>{const a=p.im;if(p.lay==="sq")return[a.slice(0,2),a.slice(2,5),a.slice(5)].filter(r=>r.length);const o=[[a[0]]];let rest=a.slice(1);while(rest.length){const n=rest.length===4?2:Math.min(3,rest.length);o.push(rest.slice(0,n));rest=rest.slice(n)}return o};
+const reel=(r,p)=>`<div class="reel rv"><div class="rl-t"><div><h4>${r.h}</h4><p>${r.d}</p><a class="tag mono" href="${r.link}" target="_blank" rel="noopener">dottoroom.com ↗</a></div><img src="${src(r.img)}" style="aspect-ratio:${r.ar}" alt="${p.t} website" loading="lazy"></div><div class="rl-v"><video src="img/${r.v}.mp4" poster="${src(r.v)}" muted loop playsinline preload="none" aria-label="${p.t} 웹사이트 리뉴얼 릴스"></video><button class="mono" type="button">Pause</button></div></div>`;
 // marquee
 const mq=["dt_plant","magnani_2","does_1","shelf_1","sd_1","thesup_1","bench_1","dt_wall","base_2","individual_2","contrast_1","dt_rack","d2_1"];
 document.getElementById("track").innerHTML=[...mq,...mq].map(n=>`<figure><img src="${src(n)}" alt="" loading="lazy"></figure>`).join("");
@@ -317,6 +328,7 @@ document.getElementById("years").innerHTML=ys.map(y=>`<div class="year"><div cla
  <p class="desc rv">${p.d}</p>
  ${p.stat?`<div class="stat rv">${p.stat.map(([a,b])=>`<div><b>${a}</b><span class="mono" style="color:var(--mute)">${b}</span></div>`).join("")}</div>`:""}
  ${gal(p)}
+ ${p.reel?reel(p.reel,p):""}
 </article>`).join("")}</div></div>`).join("");
 document.querySelectorAll(".more").forEach(b=>b.addEventListener("click",()=>{const g=b.closest(".g");g.classList.toggle("open");b.querySelector("span").textContent=g.classList.contains("open")?"Show less":"More images";b.querySelector("b").style.display=g.classList.contains("open")?"none":""}));
 {const a=document.getElementById("anatomy"),s=document.getElementById("sliding");if(a&&s)s.appendChild(a)}
@@ -324,6 +336,12 @@ document.querySelectorAll(".more").forEach(b=>b.addEventListener("click",()=>{co
 const pk=document.getElementById("peek"),pi=pk.querySelector("img");
 document.querySelectorAll(".idx a").forEach(a=>{a.addEventListener("mouseenter",()=>{pi.src=a.dataset.img;pk.classList.add("on")});a.addEventListener("mouseleave",()=>pk.classList.remove("on"))});
 addEventListener("mousemove",e=>{pk.style.left=e.clientX+"px";pk.style.top=e.clientY+"px"});
+// reel: play only while visible
+{const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".rl-v").forEach(w=>{const v=w.querySelector("video"),b=w.querySelector("button");let off=still;
+ const label=()=>{b.textContent=v.paused?"Play":"Pause"};v.addEventListener("play",label);v.addEventListener("pause",label);label();
+ b.addEventListener("click",()=>{off=!v.paused;off?v.pause():v.play()});
+ new IntersectionObserver(es=>{const on=es[es.length-1].intersectionRatio>=.25;if(on&&!off)v.play().catch(()=>{});else if(!on)v.pause()},{threshold:[0,.25]}).observe(v)})}
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
