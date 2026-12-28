@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seunghyun Jo — Furniture & Product Designer</title>
 <meta name="description" content="가구·제품 디자이너 조승현의 작업 아카이브. 2019–2026.">
+<link rel="canonical" href="https://joseungtak.github.io/portfolio/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joseungtak.github.io/portfolio/">
+<meta property="og:title" content="Seunghyun Jo — Furniture &amp; Product Designer">
+<meta property="og:description" content="가구·제품 디자이너 조승현의 작업 아카이브. 2019–2026.">
+<meta property="og:image" content="https://joseungtak.github.io/portfolio/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
@@ -15,7 +25,7 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit;text-decoration:none}
 img{display:block;width:100%;height:100%;object-fit:cover}
-.mono{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+.mono{font-family:"JetBrains Mono","Pretendard Variable",Pretendard,monospace;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
 .serif{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto;align-items:center;padding:16px var(--pad);mix-blend-mode:difference;color:#fff}
@@ -50,7 +60,7 @@ section{padding:120px var(--pad) 40px}
 /* projects */
 .year{display:grid;grid-template-columns:minmax(120px,22%) 1fr;gap:var(--pad);border-top:1px solid var(--ink);padding-top:18px;margin-top:70px}
 .year>.y{position:sticky;top:70px;align-self:start;font-size:clamp(56px,8vw,128px);line-height:.85;letter-spacing:-.06em;font-weight:300}
-.proj{padding-bottom:90px}
+.proj{padding-bottom:90px;scroll-margin-top:64px}
 .proj+.proj{border-top:1px solid var(--line);padding-top:30px}
 .ptop{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
 .proj h3{font-size:clamp(30px,3.6vw,54px);line-height:1;letter-spacing:-.035em;font-weight:600;text-transform:uppercase}
@@ -78,6 +88,17 @@ section{padding:120px var(--pad) 40px}
 .reel img,.reel video{display:block;width:100%;height:auto;object-fit:cover;border-radius:3px;background:#e7e4dd}
 .reel video{aspect-ratio:9/16}.rl-v{position:relative}
 .rl-v button{position:absolute;right:12px;bottom:12px;background:rgba(242,241,236,.85);border:1px solid var(--ink);border-radius:99px;padding:5px 12px;color:var(--ink);cursor:pointer}
+/* lightbox */
+.g figure{cursor:zoom-in}
+:is(.g figure,.more,.rl-v button,#lb button):focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#lb{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink)}
+#lb[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+#lb::backdrop{background:var(--bg)}
+.lb-b{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad)}
+#lb img{object-fit:contain;padding:0 var(--pad);touch-action:pan-y pinch-zoom}
+#lb button{background:none;border:1px solid var(--ink);border-radius:99px;padding:8px 18px;color:var(--ink);cursor:pointer}
+#lb button:hover{background:var(--ink);color:var(--bg)}
+html:has(#lb[open]){overflow:hidden}
 /* about */
 .about{display:grid;grid-template-columns:1.2fr 1fr;gap:calc(var(--pad)*2);margin-top:30px}
 .about p.lead{font-size:clamp(22px,2.4vw,34px);line-height:1.35;letter-spacing:-.03em;font-weight:500}
@@ -124,7 +145,7 @@ footer{display:flex;justify-content:space-between;padding:0 var(--pad) 28px;colo
  .idx .t{font-size:21px;line-height:1.15}.idx .t small{display:block;margin:4px 0 0;font-size:12px}
  .year{grid-template-columns:1fr;margin-top:48px;padding-top:0;gap:0;border-top:0}
  .year>.y{position:sticky;top:0;z-index:5;font-size:9vw;line-height:1;padding:50px 18px 8px;margin:0 -18px;background:var(--bg);font-weight:300;border-bottom:1px solid var(--ink)}
- .proj{padding:26px 0 64px}.proj+.proj{padding-top:26px}
+ .proj{padding:26px 0 64px;scroll-margin-top:calc(58px + 9vw)}.proj+.proj{padding-top:26px}
  .proj h3{font-size:9.4vw;letter-spacing:-.045em}.proj h3 .kr{display:block;margin:6px 0 0;font-size:15px}
  .ptop{flex-direction:column;gap:12px}
  .specs{grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 14px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -250,6 +271,11 @@ footer{display:flex;justify-content:space-between;padding:0 var(--pad) 28px;colo
 </div>
 <footer class="mono"><span>© 2026 Seunghyun Jo</span><a href="#top">Back to top ↑</a></footer>
 
+<dialog id="lb" aria-label="사진 크게 보기">
+ <div class="lb-b mono"><span id="lbT"></span><button class="mono" type="button" data-a="x">Close</button></div>
+ <img alt="">
+ <div class="lb-b mono"><button class="mono" type="button" data-a="-1">← Prev</button><span id="lbN" aria-live="polite"></span><button class="mono" type="button" data-a="1">Next →</button></div>
+</dialog>
 <div id="peek"><img alt=""></div>
 
 <script>
@@ -263,7 +289,7 @@ const P=[
 {y:"2026",id:"sliding",t:"Sliding Door Cabinet",kr:"슬라이딩 도어장",type:"Product",role:"Design · Engineering · Shoot",
  specs:[["Client","SIMPLZ"],["Date","2026"],["Finish","Oak · Gray"],["Type","Office storage"]],
  d:"오피스용 슬라이딩 도어 수납장. 문을 밀어 여는 구조라 좁은 통로나 데스크 옆에도 놓을 수 있고, 오픈 선반과 도어 수납을 한 몸체에 담았습니다. 오크와 그레이 두 가지 도어.",
- im:[["sd_0",1.5],["sd_7",1.5],["sd_1",1.5],["sd_2",1.5],["sd_4",1.5],["sd_5",1.5],["sd_6",1.5]]},
+ im:[["sd_1",1.5],["sd_2",1.5],["sd_4",1.5],["sd_7",1.5],["sd_6",1.5],["sd_5",1.5],["sd_0",1.5]]},
 {y:"2025",id:"bookshelf",t:"Wide Bookshelf",kr:"와이드 책장",type:"Product",role:"Design · Engineering · Shoot",
  specs:[["Client","SIMPLZ"],["Date","2025.03"],["Material","PB & LPM 18T"],["Contribution","100%"]],
  d:"1단 · 2단 · 3단, 폭 1200 / 900mm로 구성한 와이드 책장. 거실에선 책장으로, 주방에선 수납장으로, 침실에선 협탁으로 — 공간에 맞춰 놓는 방식이 바뀝니다. 옐로우 · 그린 · 화이트 · 우드 4가지 컬러.",
@@ -309,7 +335,7 @@ const P=[
  im:[["individual_1",1.5],["individual_2",1.499],["individual_3",1.5]]}
 ];
 const src=n=>`img/${n}.jpg`;
-const fig=([n,ar],p)=>`<figure style="--r:${ar}"><img src="${src(n)}" alt="${p.t}" loading="lazy"></figure>`;
+const fig=([n,ar],p)=>`<figure style="--r:${ar}" tabindex="0" role="button" aria-label="${p.kr} 사진 ${p.im.findIndex(x=>x[0]===n)+1} 크게 보기"><img src="${src(n)}" alt="${p.kr} 사진 ${p.im.findIndex(x=>x[0]===n)+1}" loading="lazy"></figure>`;
 const gal=p=>{const R=rows(p);const head=R[0],rest=R.slice(1);const hidden=rest.slice(1).flat().length;
  return `<div class="g rv${hidden?" clip":""}"><div class="row hero-row">${head.map(f=>fig(f,p)).join("")}</div>${rest.length?`<div class="rest">${rest.map((row,i)=>`<div class="row${i>0?" x":""}">${row.map(f=>fig(f,p)).join("")}</div>`).join("")}</div>`:""}${hidden?`<button class="more mono" type="button"><span>More images</span><b>+${hidden}</b></button>`:""}${rest.length?`<div class="swipe mono">Swipe → ${rest.flat().length} images</div>`:""}</div>`};
 const rows=p=>{const a=p.im;if(p.lay==="sq")return[a.slice(0,2),a.slice(2,5),a.slice(5)].filter(r=>r.length);const o=[[a[0]]];let rest=a.slice(1);while(rest.length){const n=rest.length===4?2:Math.min(3,rest.length);o.push(rest.slice(0,n));rest=rest.slice(n)}return o};
@@ -332,6 +358,15 @@ document.getElementById("years").innerHTML=ys.map(y=>`<div class="year"><div cla
 </article>`).join("")}</div></div>`).join("");
 document.querySelectorAll(".more").forEach(b=>b.addEventListener("click",()=>{const g=b.closest(".g");g.classList.toggle("open");b.querySelector("span").textContent=g.classList.contains("open")?"Show less":"More images";b.querySelector("b").style.display=g.classList.contains("open")?"none":""}));
 {const a=document.getElementById("anatomy"),s=document.getElementById("sliding");if(a&&s)s.appendChild(a)}
+// lightbox
+{const lb=document.getElementById("lb"),im=lb.querySelector("img"),T=document.getElementById("lbT"),N=document.getElementById("lbN");let set=[],i=0,x0=null;
+const show=n=>{i=(n+set.length)%set.length;im.src=set[i].src;im.alt=set[i].alt;N.textContent=(i+1)+" / "+set.length;if(set.length>1)new Image().src=set[(i+1)%set.length].src};
+const open=f=>{const p=f.closest(".proj");set=[...p.querySelectorAll(".g figure img")];T.textContent=p.querySelector("h3").firstChild.textContent;lb.querySelectorAll("[data-a='1'],[data-a='-1']").forEach(b=>b.style.visibility=set.length>1?"":"hidden");show(set.indexOf(f.querySelector("img")));lb.showModal()};
+document.querySelectorAll(".g figure").forEach(f=>{f.addEventListener("click",()=>open(f));f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(f)}})});
+lb.addEventListener("click",e=>{const a=e.target.closest("button")?.dataset.a;if(a==="x")lb.close();else if(a)show(i+ +a)});
+lb.addEventListener("keydown",e=>{if(set.length<2)return;if(e.key==="ArrowRight")show(i+1);if(e.key==="ArrowLeft")show(i-1)});
+im.addEventListener("touchstart",e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+im.addEventListener("touchend",e=>{if(x0===null||set.length<2)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>45)show(i+(d<0?1:-1))})}
 // hover peek
 const pk=document.getElementById("peek"),pi=pk.querySelector("img");
 document.querySelectorAll(".idx a").forEach(a=>{a.addEventListener("mouseenter",()=>{pi.src=a.dataset.img;pk.classList.add("on")});a.addEventListener("mouseleave",()=>pk.classList.remove("on"))});
